@@ -11,21 +11,56 @@ it runs entirely on your machine.
 ## Your task
 
 You've just joined the team that owns this service. It's running in production.
-Before the planning meeting, the team lead has asked you to review it.
+Plan on about an hour, split into two parts.
 
-1. **Review it (about 30–40 minutes).** Read the code like you'd read a colleague's pull request.
-   Be ready to talk through:
-   - what worries you most, and why (what would actually go wrong, and for whom)
-   - what you'd change first, given you can't stop feature work for a rewrite
-   - what's good here and should be left alone or used as the pattern for everything else
-2. **Make one improvement as a pull request.** Pick something you think is worth doing.
-   It can be small. Editing in the GitHub web UI is fine. Explain the "why" in the PR description.
+### Part 1: pick up a ticket (about 40 minutes)
 
-Use whatever tools you normally would, AI assistants included. If you do, tell us how you
-used them and where you didn't trust what they said.
+Choose **one** of the tickets below and fix it in a pull request. Work on a branch or fork;
+editing in the GitHub web UI is fine.
 
-There is no hidden checklist you need to complete. We're interested in how you prioritise
-and how you explain your reasoning.
+Your PR should:
+
+- fix the problem described in the ticket
+- include a test that would have caught it, if you can
+- explain in the description what was wrong, why your change fixes it, and anything you
+  noticed but chose not to change
+
+Keep the change focused. We'd rather see a small fix with a clear explanation than a large refactor.
+
+#### FG-101: Pump seal inspections never finish
+
+> Technicians running **Centrifugal pump seal inspection** say that after they pass every
+> required step, the job still shows as in progress and the supervisor never hears about it.
+> The **Replace HVAC air filter** procedure finishes normally.
+
+#### FG-102: Some technicians can't start a job
+
+> Pat O'Brien gets a server error every time they try to start a session. Everyone else on
+> the crew is fine.
+
+#### FG-103: Duplicate "job complete" notifications
+
+> Supervisors sometimes get two or more "session completed" notifications for the same job,
+> and the active-sessions count on their dashboard has been showing negative numbers.
+
+#### FG-104: Flag overdue sessions
+
+> Supervisors want to see at a glance which jobs are dragging on. Add an `isOverdue` field to
+> the session returned by `GET /api/sessions/{id}`. A session is overdue when it is still
+> active more than 4 hours after it started.
+
+### Part 2: talk us through the codebase (about 20 minutes)
+
+While you were in there, you'll have formed opinions about the rest of the code. Be ready to discuss:
+
+- what worries you most, and why: what would actually go wrong, and for whom
+- what you'd change first, given the team can't stop feature work for a rewrite
+- what's good here and should be left alone or used as the pattern for everything else
+
+### Tools
+
+Use whatever you normally would, AI assistants included. If you do, tell us how you used them
+and where you didn't trust what they said.
 
 ## Running it
 
